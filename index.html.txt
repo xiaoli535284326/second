@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>词根默写：advertise ~ wake</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#f7f9fc;padding:16px;color:#222}
+.container{max-width:720px;margin:0 auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px #00000015}
+.title{text-align:center;font-size:20px;font-weight:bold;margin-bottom:18px;color:#2c3e50}
+.card{border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:14px}
+.cn{font-size:18px;margin-bottom:12px;font-weight:500}
+.input-wrap{display:flex;gap:8px;margin-bottom:12px}
+input{flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{padding:10px 14px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-size:15px;cursor:pointer}
+.btn-other{background:#64748b}
+.btn-reset{background:#dc2626}
+.msg{margin:10px 0;font-weight:500}
+.right{color:#16a34a}
+.wrong{color:#ef4444}
+.info{margin-top:12px;background:#f1f5f9;padding:12px;border-radius:8px;font-size:14px;line-height:1.6}
+.stat{margin:14px 0;padding:10px;background:#ecfdf5;border-radius:8px;text-align:center}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="title">词根默写练习 advertise ~ wake</div>
+<div class="stat">
+<span>进度：<span id="cur">0</span> / <span id="total">0</span></span>
+&nbsp;&nbsp;✅正确：<span id="ok">0</span>
+&nbsp;&nbsp;❌错误：<span id="err">0</span>
+</div>
+<div class="card">
+<div class="cn" id="cnText"></div>
+<div class="input-wrap">
+<input id="enInput" placeholder="输入英文单词" autocomplete="off">
+<button onclick="checkWord()">提交</button>
+<button class="btn-other" onclick="nextWord()">下一个</button>
+</div>
+<div class="msg" id="msgBox"></div>
+<div class="info" id="infoBox"></div>
+</div>
+<div class="ctrl">
+<button onclick="showAnswer()">显示答案</button>
+<button class="btn-other" onclick="readWord()">朗读</button>
+<button class="btn-reset" onclick="resetAll()">重置全部</button>
+</div>
+</div>
+
+<script>
+const wordList = [
+{
+en:"advertise",
+cn:"做广告；宣传；公布",
+detail:`
+音标：/ˈædvətaɪz/（英） /ˈædvərtaɪz/（美） v.
+词根：vert / vers（转）｜ad-朝向 + vert转 + -ise动词后缀 → 把视线转向目标
+派生词：advertisement n.广告；advertising n.广告业；reverse v.反转；convert v.转换；version n.版本
+例句：They advertise their new product online.
+串记：vert/vers 是“转”——把视线转过来 advertise 宣传，转回去 reverse 反转，彻底转变 convert 转换，转出不同形态 version 版本。`
+},
+{
+en:"advise",
+cn:"建议；劝告；通知",
+detail:`
+音标：/ədˈvaɪz/ v.
+词根：vis / vid（看）｜ad-使 + vis看 → 帮人看清利弊
+派生词：advice n.建议；adviser n.顾问；advisable adj.明智可取的
+例句：I advise you to rest early.
+串记：vis 就是“看”——帮人看清利害是 advise 劝告，对应的建议是 advice，给建议的人是 adviser，值得推荐的是 advisable。`
+},
+{
+en:"album",
+cn:"相册；唱片集；集邮册",
+detail:`
+音标：/ˈælbəm/ n.
+词根：albus（白色）｜本义古代空白白色记事板
+例句：This is my photo album.
+串记：albus 白色白板，演变为 album 相册、专辑。`
+},
+{
+en:"allow",
+cn:"允许；准许；留出",
+detail:`
+音标：/əˈlaʊ/ v.
+词根：laud（赞许）｜认可、赞同引申为准许
+派生词：allowance n.津贴、限额
+例句：My parents allow me to play on weekends.
+串记：allow 是准许，准许发放的额度就是 allowance 补贴、限额。`
+},
+{
+en:"along",
+cn:"沿着；向前；一同",
+detail:`
+音标：/əˈlɒŋ/（英） /əˈlɔːŋ/（美） prep./adv.
+词根：long（长）｜a-在 + long长 → 在长长的线条之上
+派生词：alongside prep./adv. 在旁边
+例句：Walk along the street.
+串记：long 是长，沿着长线 along；在长线侧边 alongside。`
+},
+{
+en:"among",
+cn:"在……之中（三者及以上）",
+detail:`
+音标：/əˈmʌŋ/ prep.
+原生词：区分 between（两者之间）
+例句：She is popular among students.
+串记：among 多者之间，between 两者之间。`
+},
+{
+en:"another",
+cn:"另一个；再一个",
+detail:`
+音标：/əˈnʌðə(r)/ det./pron.
+构成：an + other 合并音变
+例句：I want another cup of tea.
+串记：an 一个 + other 别的，合并成 another 另一、再一个。`
+},
+{
+en:"appear",
+cn:"出现；显得；似乎",
+detail:`
+音标：/əˈpɪə(r)/ v.
+词根：par（显现）｜ap-加强 + par显现
+派生词：appearance n.外观；disappear v.消失
+例句：A bird appeared in the sky.
+串记：par 是显现，appear 出现，appearance 外表，disappear 消失。`
+},
+{
+en:"square",
+cn:"正方形；广场；平方的",
+detail:`
+音标：/skweə(r)/（英） /skwer/（美） n./adj./v.
+词根：quadr（四）｜四边相等图形
+例句：We meet at the square.
+串记：quadr 四，四边相等 square 正方形、广场。`
+},
+{
+en:"area",
+cn:"区域；面积；领域",
+detail:`
+音标：/ˈeəriə/（英） /ˈeriə/（美） n.
+词根：area（空地、场地）
+例句：This is a quiet residential area.
+串记：area 本义空地，引申区域、面积、领域。`
+},
+{
+en:"article",
+cn:"文章；物品；冠词",
+detail:`
+音标：/ˈɑːtɪkl/（英） /ˈɑːrtɪkl/（美） n.
+词根：art（技巧、构造）｜art构造 + -icle小 → 小段文字
+例句：He wrote an article about health.
+串记：art 构造，构造出小段文字 article 文章。`
+},
+{
+en:"available",
+cn:"可获得的；有空的；可用的",
+detail:`
+音标：/əˈveɪləbl/ adj.
+词根：vail（有力、有用）｜a- + vail有用 + -able能够…
+派生词：avail v./n.有益；availability n.可用性
+例句：Are you available tomorrow?
+串记：vail 有用，avail 有益，available 可用、有空。`
+},
+{
+en:"void",
+cn:"空的；无效的；空虚",
+detail:`
+音标：/vɔɪd/ adj./n./v.
+词根：vac（空）变体
+派生词：vacant adj.空置的；vacuum n.真空
+例句：The contract is void.
+串记：vac 是空，void 空、无效，vacant 空置，vacuum 真空。`
+},
+{
+en:"avoid",
+cn:"避免；避开",
+detail:`
+音标：/əˈvɔɪd/ v.
+词根：void（空）｜a-离开 + void → 使之落空、躲开
+派生词：avoidable adj.可避免的；avoidance n.回避
+例句：Try to avoid heavy traffic.
+串记：void 是空，抽身走开 avoid 避开。`
+},
+{
+en:"wake",
+cn:"醒来；唤醒；尾流",
+detail:`
+音标：/weɪk/ v./n.
+原生词：苏醒
+派生词：awake adj.醒着的；waken v.叫醒
+例句：I wake up at six every day.
+串记：wake 醒，awake 醒着的状态，waken 叫醒。`
+}
+];
+
+let idx = 0;
+let rightCount = 0;
+let wrongCount = 0;
+let showed = false;
+
+function render(){
+document.getElementById("total").innerText = wordList.length;
+document.getElementById("cur").innerText = idx + 1;
+document.getElementById("cnText").innerText = wordList[idx].cn;
+document.getElementById("enInput").value = "";
+document.getElementById("msgBox").innerText = "";
+document.getElementById("infoBox").innerText = "";
+showed = false;
+}
+
+function checkWord(){
+const input = document.getElementById("enInput").value.trim().toLowerCase();
+const ans = wordList[idx].en.toLowerCase();
+const msgBox = document.getElementById("msgBox");
+const infoBox = document.getElementById("infoBox");
+if(input === ans){
+msgBox.className = "msg right";
+msgBox.innerText = "✅ 正确！";
+rightCount++;
+infoBox.innerText = wordList[idx].detail;
+showed = true;
+}else{
+msgBox.className = "msg wrong";
+msgBox.innerText = "❌ 不对，再试试，或者点【显示答案】";
+wrongCount++;
+}
+updateStat();
+}
+
+function showAnswer(){
+const msgBox = document.getElementById("msgBox");
+const infoBox = document.getElementById("infoBox");
+msgBox.className = "msg";
+msgBox.innerText = "答案：" + wordList[idx].en;
+infoBox.innerText = wordList[idx].detail;
+showed = true;
+}
+
+function nextWord(){
+idx++;
+if(idx >= wordList.length) idx = 0;
+render();
+}
+
+function readWord(){
+const u = new SpeechSynthesisUtterance(wordList[idx].en);
+u.lang = "en-US";
+speechSynthesis.speak(u);
+}
+
+function resetAll(){
+idx = 0;
+rightCount = 0;
+wrongCount = 0;
+updateStat();
+render();
+}
+
+function updateStat(){
+document.getElementById("ok").innerText = rightCount;
+document.getElementById("err").innerText = wrongCount;
+}
+
+render();
+</script>
+</body>
+</html>
